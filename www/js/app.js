@@ -41,6 +41,14 @@
   const cab = (k, t, s = '') => `<div class="cab ${k}"><a class="enlace" href="#hoy">‹ Volver</a><h1>${t}</h1>${s ? `<p>${s}</p>` : ''}</div>`;
   const val = id => esc(S.borr[id] ?? '');
 
+  const arg = () => EN_AR && !!PAGO_AR.enlace;
+  const precioWeb = () => (arg() ? PAGO_AR.precio : PAGO_WEB.precio);
+  function botonesPago() {
+    const pp = c => `<a class="btn ${c}" href="${esc(PAGO_WEB.enlace)}" data-a="irapagar">Pagar ${arg() ? esc(PAGO_WEB.precio) + ' ' : ''}con PayPal o tarjeta</a>`;
+    const mp = c => (PAGO_AR.enlace ? `<a class="btn ${c}" href="${esc(PAGO_AR.enlace)}" target="_blank" rel="noopener" data-a="irapagar">${arg() ? 'Pagar con Mercado Pago' : `En Argentina: ${esc(PAGO_AR.precio)} con Mercado Pago`}</a>` : '');
+    return arg() ? mp('') + pp('claro') : pp('') + mp('claro');
+  }
+
   let instala = null;
   function activar(tx) { const d = new Date(); d.setFullYear(d.getFullYear() + 1); S.hasta = fecha(d); if (tx) S.tx = tx; guardar(); setTimeout(() => avisar('¡Gracias! Tu año de Ratito Plus ya está activo.'), 300); }
 
@@ -49,7 +57,7 @@
     bienvenida: () => `<div class="ancho"><div class="fachada"><div class="saludo"><h1>Diez minutos por día, para ti</h1><p>Muévete, come rico, respira y habla con alguien. Con cada cosa, florece tu balcón.</p></div>${balcon(['mover', 'comer', 'calma', 'gente'], new Date().getHours())}</div>
 <form class="panel" data-form="entrar"><label>¿Cómo te llamas?<input id="nombre" autocomplete="given-name" maxlength="30" value="${val('nombre')}" required></label>
 <label>¿Cómo prefieres hacer ejercicio?<select id="nivel"><option value="pie">De pie, con apoyo</option><option value="silla">En una silla</option></select></label>
-<button class="btn">Empezar</button>${instalada() ? '' : '<a class="btn claro" href="#instalar">Instalar en mi teléfono</a>'}<p class="sub">${libre() ? 'Gratis' : GRATIS + ' días completos gratis'}. Sin tarjeta y sin crear cuenta. ${cobra() ? `Después, ${PAGO_WEB.precio} por año si quieres seguir con todo.` : ''}</p>
+<button class="btn">Empezar</button>${instalada() ? '' : '<a class="btn claro" href="#instalar">Instalar en mi teléfono</a>'}<p class="sub">${libre() ? 'Gratis' : GRATIS + ' días completos gratis'}. Sin tarjeta y sin crear cuenta. ${cobra() ? `Después, ${precioWeb()} por año si quieres seguir con todo.` : ''}</p>
 ${Nativo.es || enWeb ? '' : '<button type="button" class="btn claro" data-a="ejemplo">Ver la demo con datos de ejemplo</button>'}
 <p class="sub">Ratito acompaña hábitos cotidianos. No diagnostica ni reemplaza a tu médico.</p></form></div>`,
 
@@ -129,11 +137,10 @@ ${Nativo.es ? '' : `<a class="btn" href="#prueba">Contar cómo me fue</a>${insta
     plus() {
       const p = Nativo.precios();
       if (cobra() && !pagado()) return `<div class="fachada">${balcon(['mover', 'comer', 'calma', 'gente'], 10)}</div><div class="panel"><h1>Un año de Ratito Plus</h1><ul class="pasos"><li>Una rutina suave cada día, de pie o en silla, con voz que te guía</li><li>Comidas sencillas con ingredientes del barrio</li><li>Respiración guiada y tu cuaderno</li><li>Sin publicidad y sin vender tus datos</li></ul>
-<p style="font-size:1.25rem"><b>${esc(PAGO_WEB.precio)}</b> por todo el año. Es un solo pago y <b>no se renueva solo</b>.</p>
-<a class="btn" href="${esc(PAGO_WEB.enlace)}" data-a="irapagar">Pagar con PayPal o tarjeta</a>
-${PAGO_AR.enlace ? `<a class="btn" href="${esc(PAGO_AR.enlace)}" target="_blank" rel="noopener" data-a="irapagar">En Argentina: ${esc(PAGO_AR.precio)} con Mercado Pago</a>` : ''}
+<p style="font-size:1.25rem"><b>${esc(precioWeb())}</b> por todo el año. Es un solo pago y <b>no se renueva solo</b>.</p>
+${botonesPago()}
 <form data-form="recibo" class="papel panel" style="margin:0"><h2>¿Ya pagaste o tienes un código?</h2><label>Número de transacción de PayPal${PAGO_AR.enlace ? ', de operación de Mercado Pago' : ''} o código de tu grupo<input id="tx" maxlength="30" autocapitalize="characters" required></label>${PAGO_AR.enlace ? '<p class="sub">En Mercado Pago, el número de operación está en el comprobante. Cópialo y vuelve a esta pantalla.</p>' : ''}<button class="btn claro">Activar mi año</button></form>
-<div class="papel"><h3>¿Es un regalo para tu mamá o tu papá?</h3><p>Paga desde tu teléfono. Al terminar vas a ver un botón para enviarle su año por WhatsApp.</p></div><p><a href="#grupos">Precio para centros de jubilados, mutuales y grupos</a></p>
+<div class="papel"><h3>¿Es un regalo para tu mamá o tu papá?</h3><p>Paga desde tu teléfono y mándale su año por WhatsApp.</p><p><a href="${DIRECCION}regalo/">Cómo regalarlo, paso a paso</a></p></div><p><a href="#grupos">Precio para centros de jubilados, mutuales y grupos</a></p>
 ${PAGO_WEB.correo ? `<p class="sub">Si no te gusta, escribe a <a href="mailto:${PAGO_WEB.correo}" style="overflow-wrap:anywhere">${PAGO_WEB.correo}</a> en los primeros 14 días desde el pago y te devolvemos el dinero.</p>` : ''}<p class="sub">"Tu gente" y el refrán siguen gratis aunque no pagues. <a href="#privacidad">Privacidad y condiciones</a></p><a class="enlace" href="#hoy">Volver a hoy</a></div>`;
       return `<div class="fachada">${balcon(['mover', 'comer', 'calma', 'gente'], 10)}</div><div class="panel"><h1>${pagado() ? 'Ya tienes Ratito Plus' : 'Tu ratito de cada día, menos que un café'}</h1>
 <ul class="pasos"><li>Una rutina suave cada día, de pie o en silla, con voz que te guía</li><li>Comidas sencillas con ingredientes del barrio</li><li>Respiración guiada y tu cuaderno</li><li>Sin publicidad y sin vender tus datos</li></ul>

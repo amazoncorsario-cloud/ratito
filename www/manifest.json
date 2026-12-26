@@ -1,7 +1,7 @@
 {
  "name": "Ratito",
  "short_name": "Ratito",
- "description": "Diez minutos por día para ti",
+ "description": "Diez minutos por día para moverte, comer rico, respirar y hablar con alguien. Con letra grande.",
  "lang": "es",
  "start_url": "./index.html",
  "scope": "./",
@@ -18,6 +18,78 @@
    "src": "icono-512.png",
    "sizes": "512x512",
    "type": "image/png"
+  },
+  {
+   "src": "icono-512-m.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "id": "/ratito/index.html",
+ "categories": [
+  "lifestyle",
+  "health",
+  "fitness"
+ ],
+ "dir": "ltr",
+ "orientation": "any",
+ "shortcuts": [
+  {
+   "name": "Moverme",
+   "url": "./index.html#mover"
+  },
+  {
+   "name": "Calma",
+   "url": "./index.html#calma"
+  },
+  {
+   "name": "Mi gente",
+   "url": "./index.html#gente"
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "tienda/imagenes/pc-1-hoy.png",
+   "sizes": "1366x768",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Tu día en Ratito"
+  },
+  {
+   "src": "tienda/imagenes/pc-2-mover.png",
+   "sizes": "1366x768",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Ejercicios suaves"
+  },
+  {
+   "src": "tienda/imagenes/pc-3-gente.png",
+   "sizes": "1366x768",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Tu gente"
+  },
+  {
+   "src": "tienda/imagenes/pc-4-balcon.png",
+   "sizes": "1366x768",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "Tu balcón"
+  },
+  {
+   "src": "tienda/imagenes/captura-1-hoy.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Diez minutos por día"
+  },
+  {
+   "src": "tienda/imagenes/captura-2-mover.png",
+   "sizes": "1080x1920",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "De pie o en silla"
   }
  ]
 }

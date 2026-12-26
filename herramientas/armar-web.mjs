@@ -5,4 +5,4 @@ const css = r('www/css/app.css', 'utf8').replace(/url\(\.\.\/(fonts\/[^)]+)\)/g,
 const html = r('www/index.html', 'utf8').replace('<link rel="stylesheet" href="css/app.css">', () => `<style>${css}</style>`).replace(/<script src="([^"]+)"><\/script>/g, (_, f) => `<script>\n${r('www/' + f, 'utf8')}\n</script>`);
 w(out + '/index.html', html);
 w(out + '/sw.js', r('www/sw.js', 'utf8').replace(/const BASE = \[.*?\];/s, "const BASE = ['./', 'index.html', 'icono-192.png'];").replace("'ratito-1'", `'ratito-${Date.now()}'`).replace('fetch(e.request).then', "fetch(e.request, { cache: 'no-cache' }).then"));
-for (const f of ['manifest.json', 'icono-192.png', 'icono-512.png']) c('www/' + f, out + '/' + f);
+for (const f of ['manifest.json', 'icono-192.png', 'icono-512.png', 'icono-512-m.png']) c('www/' + f, out + '/' + f);
