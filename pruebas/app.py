@@ -35,7 +35,7 @@ with sync_playwright() as p:
     g.goto(U+'?x=2#ajustes'); g.click('text=Borrar todos'); g.click('text=Toca otra vez'); g.wait_for_selector('#nombre'); print('borrar ok')
     # capturas con ejemplo
     g.click('[data-a=ejemplo]'); g.wait_for_selector('.tarea'); g.clock.run_for(1500)
-    for v in ['instalar','hoy','gente','plaza','balcon','comer','calma','plus','ajustes','ayuda','prueba']:
+    for v in ['instalar','hoy','gente','plaza','balcon','comer','calma','plus','ajustes','ayuda','prueba','privacidad']:
         g.goto(U+'#'+v); g.clock.run_for(4500); g.wait_for_timeout(1000); g.screenshot(path=O+v+'.png',full_page=True)
         for W in (320,390):
             g.set_viewport_size({'width':W,'height':844}); x=g.evaluate('document.documentElement.scrollWidth'); assert x<=W,(v,W,x)

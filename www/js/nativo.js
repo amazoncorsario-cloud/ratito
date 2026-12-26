@@ -4,7 +4,7 @@ const CLAVES_REVENUECAT = { ios: '', android: '' }; // claves públicas de Reven
 // Cobro en la versión web: enlace de pago de PayPal por un año. Vacío = no se cobra.
 // En PayPal, la dirección de regreso tiene que ser DIRECCION + '?pago=ok'
 const DIRECCION = 'https://amazoncorsario-cloud.github.io/ratito/';
-const PAGO_WEB = { enlace: 'https://www.paypal.com/ncp/payment/XK5BQMV8Q8WUE', precio: 'US$ 7,99', correo: '' };
+const PAGO_WEB = { enlace: 'https://www.paypal.com/ncp/payment/XK5BQMV8Q8WUE', precio: 'US$ 7,99', correo: 'sergiomazzaroni@comexarg.com.mx' };
 const Nativo = (() => {
   const cap = window.Capacitor, es = !!cap?.isNativePlatform?.(), P = cap?.Plugins || {};
   const activo = info => !!info?.entitlements?.active?.plus;
