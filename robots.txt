@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amazoncorsario-cloud.github.io/ratito/sitemap.xml

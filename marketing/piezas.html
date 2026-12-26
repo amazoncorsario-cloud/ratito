@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><link rel="stylesheet" href="../www/css/app.css">
+<style>:root{color-scheme:light}body{width:1080px;overflow:hidden;background:#ffb938;color:#2b1b00;font-family:Atkinson}#e{position:relative;width:1080px;height:1920px;overflow:hidden;background:#ffb938}
+#e>*{position:absolute;left:80px;right:80px}h1{font-size:104px;line-height:1.05}h2{font-size:76px;line-height:1.08}p{font-size:52px;line-height:1.3}svg{display:block}.flores{transition:none!important}
+.pie{background:#0b6f6b;color:#fff;left:0!important;right:0!important;padding:44px 80px;font-size:46px;text-align:center}.pie b{font:700 60px Gabarito;display:block}
+.msn{padding:10px;border-width:5px;font-size:50px}.msn header{font-size:58px;padding:18px 26px}.msn header i::before,.msn header i::after{width:44px;height:40px}.msn .cuerpo{padding:34px;border-width:5px}</style>
+<body><div id="e"></div><script src="../www/js/contenido.js"></script><script src="../www/js/figura.js"></script><script src="../www/js/dibujos.js"></script>
+<script>
+const e=document.getElementById('e'),lim=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sal=x=>{x=lim(x);return x===0?0:1-Math.pow(1-x,3)};
+const ent=(t,t0)=>{const k=sal((t-t0)/.5);return `opacity:${k};transform:translateY(${(1-k)*40}px)`};
+const pie=(a,b)=>`<div class="pie" style="bottom:0"><b>${a}</b>${b}</div>`;
+const FIN=t=>`<div style="top:150px;${ent(t,0)}"><h1>Ratito</h1><p>Diez minutos por día, para ti.</p></div><div style="top:470px;left:60px;right:60px" id="bal">${balcon(['mover','comer','calma','gente'],10)}</div>${pie('14 días gratis, sin tarjeta','El enlace está en la publicación')}`;
+const flor=k=>{document.querySelectorAll('.flores').forEach((f,i)=>f.style.transform=`scale(${sal((k-i*.6)/.7)})`)};
+function ejer(ids){let ult='';return t=>{if(t<2.4){e.innerHTML=`<div style="top:260px;${ent(t,.1)}"><h1>Tres ejercicios sin levantarte de la silla</h1></div><div style="top:760px;left:60px;right:60px"><svg id="f" viewBox="40 0 190 224" width="960" height="1000"></svg></div>`;crearFigura(document.getElementById('f')).enInstante(EJERCICIOS[ids[0]],0);return}
+ const k=Math.floor((t-2.4)/5);if(k>=ids.length){const u=t-2.4-5*ids.length;e.innerHTML=FIN(u);flor(u+.5);return}
+ const x=EJERCICIOS[ids[k]],u=(t-2.4)%5;e.innerHTML=`<div style="top:130px;${ent(u,0)}"><p style="font-weight:700">${k+1} de 3</p><h1>${x.t}</h1><p style="margin-top:22px">${x.d}</p></div><div style="top:640px;left:40px;right:40px"><svg id="f" viewBox="40 0 190 224" width="1000" height="1080"></svg></div><div style="bottom:70px"><p style="font-size:40px">Silla firme, sin ruedas. Si duele, para.</p></div>`;crearFigura(document.getElementById('f')).enInstante(x,u)}}
+const V={
+ silla:{d:21,f:ejer(['marcha_s','brazos_s','pierna_s'])},
+ refran:{d:12,f:t=>{const r=REFRANES[10];if(t>=8.6){e.innerHTML=FIN(t-8.6);flor(t-8.1);return}
+  const n=Math.ceil(5-(t-1.4)),ya=t>=6.4;e.innerHTML=`<div style="top:170px;${ent(t,0)}"><p style="font-weight:700">¿Te sabes este refrán?</p></div><div style="top:330px;${ent(t,.3)}"><h1 style="font-size:122px">${r[0]}${ya?` <span style="background:#c91b62;color:#fff;padding:0 24px;border-radius:24px">${r[1]}</span>`:'…'}</h1></div>${t>1.4&&!ya?`<div style="top:1060px;text-align:center"><h1 style="font-size:380px">${n}</h1></div>`:''}${ya?`<div style="top:1120px;${ent(t,6.5)}"><h2>¿Lo dijiste antes?</h2><p>Mándaselo a alguien, a ver si lo sabe.</p></div>`:''}`}},
+ modem:{d:14,f:t=>{if(t>=10.6){e.innerHTML=FIN(t-10.6);flor(t-10.1);return}
+  const L=[['Tú','¿Estás ahí?',.9],['Raúl','¡Acá estoy! Espera, que mi mamá necesita el teléfono.',2.4],['Tú','Dale. ¿A las diez de nuevo?',4.6],['Raúl','A las diez.',6]];
+  e.innerHTML=`<div style="top:130px;${ent(t,0)}"><h1>¿Te acuerdas de cuando chatear era un plan?</h1></div><div class="msn" style="top:600px;${ent(t,.4)}"><header><span>Mensaje instantáneo</span><i></i></header><div class="cuerpo" style="min-height:640px">${L.filter(l=>t>l[2]).map(l=>`<p style="font-size:50px;margin-bottom:26px"><b style="color:${l[0]==='Tú'?'#0b6f6b':'#c91b62'}">${l[0]}:</b> ${l[1].slice(0,Math.floor((t-l[2])*34))}</p>`).join('')}</div></div>${t>7.6?`<div style="top:1480px;${ent(t,7.6)}"><h2>¿A quién hace mucho que no le escribes?</h2></div>`:''}`}},
+ mama:{d:15,f:t=>{if(t>=11.4){e.innerHTML=FIN(t-11.4);flor(9);return}
+  const T=['Tu mamá te cuidó todos los días','Regálale diez minutos por día','Moverse, comer rico, respirar y hablar con alguien','Letra grande. Sin cuenta ni contraseña'],k=Math.min(3,Math.floor(t/2.85));
+  e.innerHTML=`<div style="top:150px;height:420px;${ent(t%2.85,k<3||t<11.4?0:-1)}"><h1>${T[k]}</h1></div><div style="top:680px;left:30px;right:30px">${balcon(['mover','comer','calma','gente'],t<5?9:10)}</div>`;flor(t/2.6-.3)}}
+};
+const T=[['Refrán del día',10],['Refrán del día',12],['Refrán del día',3],['Refrán del día',6]];
+const C={ // imágenes 1080x1350
+ plato:()=>`<div style="top:90px"><h1>Medio plato de verduras</h1><p style="margin-top:20px">Una guía fácil para el almuerzo de hoy.</p></div><div style="top:480px">${plato(['#4c9a3f','#c98544','#f7ecd2']).replace('class="plato"','width="640" style="margin:auto"')}</div>${pie('Ratito','Una comida sencilla por día')}`,
+ mensaje:()=>`<div style="top:100px"><h1>Copia y pega esto a un amigo</h1></div><div class="msn" style="top:470px"><header><span>Mensaje nuevo</span><i></i></header><div class="cuerpo"><p style="font-size:58px">Hoy me acordé de ti. ¿Cómo has estado?</p></div></div><div style="top:930px"><p>No hace falta un motivo para saludar.</p></div>${pie('Ratito','Te recuerda a quién hace tiempo que no saludas')}`,
+ respira:()=>`<div style="top:90px"><h1>Un minuto para ti</h1><p style="margin-top:20px">Toma aire contando 4. Suelta contando 6. Repite seis veces.</p></div><div style="top:560px;display:grid;place-items:center"><div style="width:520px;height:520px;border-radius:50%;background:#4a56b5;color:#fff;display:grid;place-items:center;font:700 74px Gabarito">4 · 6</div></div>${pie('Ratito','Diez minutos por día, para ti')}`,
+ portada:()=>`<div style="top:70px"><h1>Diez minutos por día, para ti</h1></div><div style="top:320px;left:150px;right:150px">${balcon(['mover','comer','calma','gente'],10)}</div>${pie('14 días gratis, sin tarjeta','Muévete, come rico, respira y conversa')}`,
+ refran1:()=>REF(3),refran2:()=>REF(6),refran3:()=>REF(12),refran4:()=>REF(16)
+};
+const REF=i=>`<div style="top:100px"><p style="font-weight:700">Completa el refrán</p></div><div style="top:230px"><h1 style="font-size:122px">${REFRANES[i][0]}…</h1></div><div style="top:870px"><p>Escribe la palabra que falta en los comentarios.</p></div>${pie('Ratito','Un refrán nuevo cada día')}`;
+function cuadro(v,t){V[v].f(t)}
+function carta(c){e.style.height='1350px';e.innerHTML=C[c]();document.querySelectorAll('.flores').forEach(f=>f.style.transform='scale(1)')}
+</script></body></html>

@@ -2,11 +2,18 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Ratito</title>
+<title>Ratito: ejercicio suave, calma y compañía para mayores de 40</title>
 <meta name="claude:search" content="Ratito, app de bienestar diario en español para personas de 40 a 70 años. Cada día propone diez minutos: ejercicio suave con figura animada, una comida sencilla, respiración y escribirle a alguien querido, con una plaza donde la comunidad responde una pregunta por día. Un balcón ilustrado florece con cada actividad. Demo de una aplicación por suscripción.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="App en español con letra grande: ejercicios suaves de pie o en silla, comidas sencillas, respiración y compañía. Diez minutos por día. 14 días gratis, sin tarjeta.">
+<link rel="canonical" href="https://amazoncorsario-cloud.github.io/ratito/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_LA"><meta property="og:site_name" content="Ratito">
+<meta property="og:title" content="Ratito: diez minutos por día, para ti">
+<meta property="og:description" content="Muévete, come rico, respira y conversa. Letra grande. 14 días gratis, sin tarjeta.">
+<meta property="og:url" content="https://amazoncorsario-cloud.github.io/ratito/">
+<meta property="og:image" content="https://amazoncorsario-cloud.github.io/ratito/compartir.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffb938">
-<meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
@@ -99,7 +106,7 @@ input[type=checkbox]{width:30px;min-height:30px;accent-color:var(--turq);margin:
 </style>
 </head>
 <body>
-<main id="vista" tabindex="-1"></main>
+<main id="vista" tabindex="-1"><h1>Ratito: diez minutos por día, para ti</h1><p>App en español con letra grande para personas de 40 a 70 años. Ejercicios suaves de pie o en una silla, comidas sencillas, respiración guiada y recordatorios para hablar con tu gente. 14 días gratis, sin tarjeta.</p></main>
 <nav id="menu" aria-label="Secciones"></nav>
 <div id="aviso" role="status" aria-live="polite"></div>
 <script>
@@ -570,14 +577,14 @@ ${Nativo.es ? '' : `<a class="btn" href="#prueba">Contar cómo me fue</a>${insta
 
     plus() {
       const p = Nativo.precios();
-      if (cobra() && !pagado()) return `<div class="fachada">${balcon(['mover', 'comer', 'calma', 'gente'], 10)}</div><div class="panel"><h1>Un año de Ratito Plus</h1><ul class="pasos"><li>Ejercicios nuevos cada día, de pie o en silla</li><li>Comidas sencillas con ingredientes del barrio</li><li>Respiración guiada y tu cuaderno</li><li>Sin publicidad y sin vender tus datos</li></ul>
+      if (cobra() && !pagado()) return `<div class="fachada">${balcon(['mover', 'comer', 'calma', 'gente'], 10)}</div><div class="panel"><h1>Un año de Ratito Plus</h1><ul class="pasos"><li>Una rutina suave cada día, de pie o en silla, con voz que te guía</li><li>Comidas sencillas con ingredientes del barrio</li><li>Respiración guiada y tu cuaderno</li><li>Sin publicidad y sin vender tus datos</li></ul>
 <p style="font-size:1.25rem"><b>${esc(PAGO_WEB.precio)}</b> por todo el año. Es un solo pago y <b>no se renueva solo</b>.</p>
 <a class="btn" href="${esc(PAGO_WEB.enlace)}" data-a="irapagar">Pagar con PayPal o tarjeta</a>
 <form data-form="recibo" class="papel panel" style="margin:0"><h2>¿Ya pagaste o tienes un código?</h2><label>Número de transacción de PayPal o código de tu grupo<input id="tx" maxlength="30" autocapitalize="characters" required></label><button class="btn claro">Activar mi año</button></form>
 <div class="papel"><h3>¿Es un regalo para tu mamá o tu papá?</h3><p>Paga desde tu teléfono. Al terminar vas a ver un botón para enviarle su año por WhatsApp.</p></div><p><a href="#grupos">Precio para centros de jubilados, mutuales y grupos</a></p>
 ${PAGO_WEB.correo ? `<p class="sub">Si no te gusta, escribe a <a href="mailto:${PAGO_WEB.correo}" style="overflow-wrap:anywhere">${PAGO_WEB.correo}</a> en los primeros 14 días desde el pago y te devolvemos el dinero.</p>` : ''}<p class="sub">"Tu gente" y el refrán siguen gratis aunque no pagues. <a href="#privacidad">Privacidad y condiciones</a></p><a class="enlace" href="#hoy">Volver a hoy</a></div>`;
       return `<div class="fachada">${balcon(['mover', 'comer', 'calma', 'gente'], 10)}</div><div class="panel"><h1>${pagado() ? 'Ya tienes Ratito Plus' : 'Tu ratito de cada día, menos que un café'}</h1>
-<ul class="pasos"><li>Ejercicios nuevos cada día, de pie o en silla</li><li>Comidas sencillas con ingredientes del barrio</li><li>Respiración guiada y tu cuaderno</li><li>Sin publicidad y sin vender tus datos</li></ul>
+<ul class="pasos"><li>Una rutina suave cada día, de pie o en silla, con voz que te guía</li><li>Comidas sencillas con ingredientes del barrio</li><li>Respiración guiada y tu cuaderno</li><li>Sin publicidad y sin vender tus datos</li></ul>
 ${pagado() ? `<p>Gracias por apoyar Ratito. ${S.hasta ? 'Tu año está activo hasta el ' + new Date(S.hasta + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) + '. No se renueva solo.' : 'Puedes cancelar cuando quieras desde la tienda de tu teléfono.'}</p>${S.tx ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Te regalé un año de Ratito: diez minutos por día para moverte, comer rico y conversar. Ábrelo desde aquí y ya queda activado: ' + DIRECCION + '?regalo=' + S.tx)}">Enviar este año como regalo</a><p class="sub">También sirve para activarlo en tu otro teléfono. Es para una sola persona.</p>` : S.hasta && !S.grupo ? '<p class="sub">¿Era un regalo? La otra persona lo activa en su teléfono con el número de transacción de PayPal.</p>' : ''}` : `<div class="planes opciones"><label><input type="radio" name="plan" value="anio" checked><span>Por año</span><b>${esc(p.anio || 'US$ 7,99')}</b></label><label><input type="radio" name="plan" value="mes"><span>Por mes</span><b>${esc(p.mes || 'US$ 0,99')}</b></label></div>
 <button class="btn" data-a="comprar">Continuar</button><button class="enlace" data-a="restaurar">Ya pagué, recuperar mi compra</button>
 <p class="sub">${Nativo.es ? 'La suscripción se renueva sola al mismo precio hasta que la canceles, desde la tienda de tu teléfono y al menos 24 horas antes de renovar.' : 'Esto es una demo: no se cobra nada. Los precios son de muestra.'} <a href="#privacidad">Privacidad y condiciones</a></p>`}
