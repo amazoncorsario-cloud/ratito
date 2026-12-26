@@ -472,7 +472,7 @@ const Plaza = (() => {
 <form class="panel" data-form="entrar"><label>¿Cómo te llamas?<input id="nombre" autocomplete="given-name" maxlength="30" value="${val('nombre')}" required></label>
 <label>¿Cómo prefieres hacer ejercicio?<select id="nivel"><option value="pie">De pie, con apoyo</option><option value="silla">En una silla</option></select></label>
 <button class="btn">Empezar</button><p class="sub">${GRATIS} días completos gratis. Sin tarjeta y sin crear cuenta.</p>
-${Nativo.es ? '' : '<button type="button" class="btn claro" data-a="ejemplo">Ver la demo con datos de ejemplo</button>'}
+${Nativo.es || location.hostname.endsWith('github.io') ? '' : '<button type="button" class="btn claro" data-a="ejemplo">Ver la demo con datos de ejemplo</button>'}
 <p class="sub">Ratito acompaña hábitos cotidianos. No diagnostica ni reemplaza a tu médico.</p></form></div>`,
 
     hoy() {
