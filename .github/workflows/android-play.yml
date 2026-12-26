@@ -1,0 +1,29 @@
+# Compila el .aab sin firmar y lo deja en la rama "compilado". La firma se hace aparte: la clave nunca pasa por GitHub.
+name: Android para Google Play
+on:
+  push:
+    branches: [main]
+    paths: ['android/VERSION']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npx cap sync android
+      - run: echo "NUMERO=$(cat android/VERSION)" >> "$GITHUB_ENV"
+      - run: chmod +x gradlew && ./gradlew bundleRelease assembleDebug
+        working-directory: android
+      - run: |
+          mkdir /tmp/s && cp android/app/build/outputs/bundle/release/*.aab /tmp/s/ratito-sin-firmar.aab
+          cp android/app/build/outputs/apk/debug/*.apk /tmp/s/ratito-prueba.apk
+          find android/app/build/intermediates -path '*merged_manifest*elease*' -name AndroidManifest.xml | head -1 | xargs -I{} cp {} /tmp/s/manifiesto.xml
+          cd /tmp/s && git init -q -b compilado && git add . 
+          git -c user.name=ratito -c user.email=ratito@users.noreply.github.com commit -qm "Version $NUMERO"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" compilado

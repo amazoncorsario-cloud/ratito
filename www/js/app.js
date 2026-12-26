@@ -18,9 +18,11 @@
   const restan = () => Math.max(0, GRATIS - entre(S.inicio, fecha()));
   const pagado = () => S.plus || S.hasta >= fecha();
   const cobra = () => !Nativo.es && !!PAGO_WEB.enlace;
+  const libre = () => Nativo.es && !Nativo.vende(); // primera versión de la tienda: todo gratis
+  const conPlaza = () => !Nativo.es || Plaza.real; // en la tienda no se muestran respuestas de ejemplo
   const enWeb = !Nativo.es && location.hostname.endsWith('github.io');
   const instalada = () => Nativo.es || matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
-  const abierto = k => pagado() || (S.prueba && !cobra()) || restan() > 0 || k === 'gente';
+  const abierto = k => libre() || pagado() || (S.prueba && !cobra()) || restan() > 0 || k === 'gente';
 
   let parar = () => { }, sel = null, comida = 0, mision = 0, tAviso;
   const avisar = t => { const a = $('#aviso'); a.textContent = t; a.className = 'ver'; clearTimeout(tAviso); tAviso = setTimeout(() => (a.className = ''), 3600); };
@@ -47,7 +49,7 @@
     bienvenida: () => `<div class="ancho"><div class="fachada"><div class="saludo"><h1>Diez minutos por día, para ti</h1><p>Muévete, come rico, respira y habla con alguien. Con cada cosa, florece tu balcón.</p></div>${balcon(['mover', 'comer', 'calma', 'gente'], new Date().getHours())}</div>
 <form class="panel" data-form="entrar"><label>¿Cómo te llamas?<input id="nombre" autocomplete="given-name" maxlength="30" value="${val('nombre')}" required></label>
 <label>¿Cómo prefieres hacer ejercicio?<select id="nivel"><option value="pie">De pie, con apoyo</option><option value="silla">En una silla</option></select></label>
-<button class="btn">Empezar</button>${instalada() ? '' : '<a class="btn claro" href="#instalar">Instalar en mi teléfono</a>'}<p class="sub">${GRATIS} días completos gratis. Sin tarjeta y sin crear cuenta. ${cobra() ? `Después, ${PAGO_WEB.precio} por año si quieres seguir con todo.` : ''}</p>
+<button class="btn">Empezar</button>${instalada() ? '' : '<a class="btn claro" href="#instalar">Instalar en mi teléfono</a>'}<p class="sub">${libre() ? 'Gratis' : GRATIS + ' días completos gratis'}. Sin tarjeta y sin crear cuenta. ${cobra() ? `Después, ${PAGO_WEB.precio} por año si quieres seguir con todo.` : ''}</p>
 ${Nativo.es || enWeb ? '' : '<button type="button" class="btn claro" data-a="ejemplo">Ver la demo con datos de ejemplo</button>'}
 <p class="sub">Ratito acompaña hábitos cotidianos. No diagnostica ni reemplaza a tu médico.</p></form></div>`,
 
@@ -61,7 +63,7 @@ ${Nativo.es || enWeb ? '' : '<button type="button" class="btn claro" data-a="eje
 ${d.m <= 1 ? '<div class="papel"><p>Gracias por contarlo. Un día así pesa menos si lo hablas con alguien.</p><p><a href="#gente">Escribirle a alguien de tu gente</a> o <a href="#ayuda">ver teléfonos de ayuda</a>.</p></div>' : ''}</div>
 <div class="franja"><div class="panel"><h2>Completa el refrán</h2><p style="font-size:1.25rem">${r[0]}${d.r ? ` <strong>${r[1]}</strong>.` : '…'}</p>
 ${d.r ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`¿Te sabes este refrán? "${r[0]}…"\nHay uno nuevo cada día en Ratito: ${DIRECCION}`)}">Desafiar a alguien por WhatsApp</a>` : `<div class="opciones tres">${op.map(o => `<button class="btn" data-a="refran" data-v="${o}">${o}</button>`).join('')}</div>`}</div></div>
-${pagado() ? '' : `<div class="panel"><p class="sub">${restan() ? `Te quedan ${restan()} días gratis.` : 'Terminaron tus días gratis. Tu gente y el refrán siguen abiertos.'} <a href="#plus">Conocer Ratito Plus</a></p></div>`}</div></div>`;
+${pagado() || libre() ? '' : `<div class="panel"><p class="sub">${restan() ? `Te quedan ${restan()} días gratis.` : 'Terminaron tus días gratis. Tu gente y el refrán siguen abiertos.'} <a href="#plus">Conocer Ratito Plus</a></p></div>`}</div></div>`;
     },
 
     mover() {
@@ -122,7 +124,7 @@ ${Plaza.real ? '' : '<p class="sub">Demo: estas respuestas son de ejemplo y lo q
 <label>Ejercicios<select id="anivel"><option value="pie" ${S.nivel === 'pie' ? 'selected' : ''}>De pie, con apoyo</option><option value="silla" ${S.nivel === 'silla' ? 'selected' : ''}>En una silla</option></select></label>
 <label class="fila" style="display:flex">Voz y sonidos<input id="voz" type="checkbox" ${S.voz ? 'checked' : ''}></label>
 ${Nativo.es ? `<label>Aviso diario<input id="hora" type="time" value="${esc(S.hora)}"></label><button class="btn claro" data-a="recordar">Activar el aviso</button>` : '<p class="sub">El aviso diario funciona en la app instalada.</p>'}
-${Nativo.es ? '' : `<a class="btn" href="#prueba">Contar cómo me fue</a>${instalada() ? '' : '<a class="btn claro" href="#instalar">Instalar en mi teléfono</a>'}<a class="btn claro" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Te recomiendo Ratito: diez minutos por día para moverse, comer rico y conversar. Es gratis para probar. ' + DIRECCION)}">Recomendar Ratito a alguien</a>`}<a class="btn claro" href="#ayuda">Teléfonos de ayuda</a><a class="btn claro" href="#plus">Ratito Plus</a><a class="btn claro" href="#privacidad">Privacidad, devoluciones y contacto</a><button class="enlace" data-a="borrar">Borrar todos mis datos</button></div>`,
+${Nativo.es ? '' : `<a class="btn" href="#prueba">Contar cómo me fue</a>${instalada() ? '' : '<a class="btn claro" href="#instalar">Instalar en mi teléfono</a>'}<a class="btn claro" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Te recomiendo Ratito: diez minutos por día para moverse, comer rico y conversar. Es gratis para probar. ' + DIRECCION)}">Recomendar Ratito a alguien</a>`}<a class="btn claro" href="#ayuda">Teléfonos de ayuda</a>${libre() ? '<a class="btn claro" href="#prueba">Contar cómo me fue</a>' : '<a class="btn claro" href="#plus">Ratito Plus</a>'}<a class="btn claro" href="#privacidad">Privacidad${libre() ? '' : ', devoluciones'} y contacto</a><button class="enlace" data-a="borrar">Borrar todos mis datos</button></div>`,
 
     plus() {
       const p = Nativo.precios();
@@ -154,13 +156,13 @@ ${pagado() ? `<p>Gracias por apoyar Ratito. ${S.hasta ? 'Tu año está activo ha
       const d = Object.entries(S.dias).filter(([, x]) => x.a.length), o = S.opina;
       const op = (id, t, l) => `<label for="${id}">${t}<select id="${id}" data-op="1"><option value="">Elige una respuesta</option>${l.map(x => `<option ${o[id] === x ? 'selected' : ''}>${x}</option>`).join('')}</select></label>`;
       return `<div class="panel"><a class="enlace" href="#ajustes">‹ Volver</a><h1>Cuéntanos cómo te fue</h1><p>Usaste Ratito ${d.length} ${d.length === 1 ? 'día' : 'días'}. Son cuatro preguntas y se envían por WhatsApp a quien te invitó.</p>
-${op('facil', '¿Fue fácil de usar?', ['Muy fácil', 'Más o menos', 'Difícil'])}${op('mejor', '¿Qué parte te gustó más?', ['Moverme', 'Comer rico', 'Calma', 'Tu gente', 'La plaza', 'El refrán', 'Ninguna'])}${op('pagaria', '¿Pagarías US$ 7,99 por año?', ['Sí', 'Tal vez', 'No'])}
+${op('facil', '¿Fue fácil de usar?', ['Muy fácil', 'Más o menos', 'Difícil'])}${op('mejor', '¿Qué parte te gustó más?', ['Moverme', 'Comer rico', 'Calma', 'Tu gente', ...(conPlaza() ? ['La plaza'] : []), 'El refrán', 'Ninguna'])}${op('pagaria', '¿Pagarías US$ 7,99 por año?', ['Sí', 'Tal vez', 'No'])}
 <label>¿Qué le cambiarías?<textarea id="cambio" rows="3" maxlength="300">${val('cambio')}</textarea></label><button class="btn" data-a="informe">Preparar mi respuesta</button><div id="informe"></div><p class="sub">Se envían tus respuestas y cuántos días usaste cada parte. No se envían tus notas, tu ánimo ni tus contactos.</p></div>`;
     },
     ayuda: () => `<div class="panel"><a class="enlace" href="#hoy">‹ Volver</a><h1>No tienes que pasarlo a solas</h1><p>Si estás en peligro o piensas en hacerte daño, llama ahora a emergencias o a una línea de apoyo de tu país. También sirve llamar a alguien de confianza y pedirle que venga.</p>
 ${Object.entries(AYUDA).map(([k, [e, a]]) => `<div class="papel"><h3>${k}</h3><p>Emergencias: <a href="tel:${e}"><b>${e}</b></a><br>Apoyo emocional: <a href="tel:${a.replace(/ /g, '')}"><b>${a}</b></a></p></div>`).join('')}
 <p>¿Otro país? <a href="https://findahelpline.com/es" target="_blank" rel="noopener">Busca tu línea en findahelpline.com</a>.</p></div>`,
-    privacidad: () => `<div class="panel"><a class="enlace" href="#ajustes">‹ Volver</a><h1>Privacidad y condiciones</h1><h2>Tus datos</h2><p>Tu ánimo, tus notas y tus contactos se guardan solo en este dispositivo. Ratito no los recibe ni los vende. Si borras la app, se borran.</p><p>Si respondes en la plaza, tu nombre, tu ciudad y tu texto se guardan en un servidor y los ven otras personas. Los borras desde Ajustes, con todo lo demás.</p><p>${Nativo.es ? 'El pago lo procesa la tienda de tu teléfono. Un servicio externo, RevenueCat, confirma si la suscripción está activa y no recibe tus notas ni tus contactos.' : 'El pago lo procesa PayPal, con sus propias condiciones.'}</p><p>Al tocar un botón de WhatsApp se abre esa aplicación, con sus propias condiciones.</p><h2>Salud</h2><p>Ratito ofrece ideas generales de bienestar. No es un producto médico, no diagnostica ni trata enfermedades. Consulta a tu médico antes de empezar ejercicio si tienes una condición, una operación reciente o dudas.</p><h2>Suscripción</h2><p>${Nativo.es ? 'Se cobra por mes o por año, se renueva sola y se cancela desde la tienda.' : 'En la versión web es un pago único por un año, que procesa PayPal. No se renueva solo. Ratito no ve los datos de tu tarjeta.'}</p>${Nativo.es ? '' : '<h2>Devoluciones</h2><p>Tienes 14 días desde el pago para pedir la devolución de todo el dinero. Escribe un correo con tu número de transacción de PayPal.</p>'}<h2>Contacto</h2><p>Dudas, devoluciones o borrado de datos: <a href="mailto:${PAGO_WEB.correo}" style="overflow-wrap:anywhere">${PAGO_WEB.correo}</a></p></div>`
+    privacidad: () => `<div class="panel"><a class="enlace" href="#ajustes">‹ Volver</a><h1>Privacidad y condiciones</h1><h2>Tus datos</h2><p>Tu ánimo, tus notas y tus contactos se guardan solo en este dispositivo. Ratito no los recibe ni los vende. Si borras la app, se borran.</p>${conPlaza() ? `<p>Si respondes en la plaza, tu nombre, tu ciudad y tu texto se guardan en un servidor y los ven otras personas. Los borras desde Ajustes, con todo lo demás.</p>` : ''}<p>${libre() ? 'Esta versión es gratis: no hay compras ni publicidad.' : Nativo.es ? 'El pago lo procesa la tienda de tu teléfono. Un servicio externo, RevenueCat, confirma si la suscripción está activa y no recibe tus notas ni tus contactos.' : 'El pago lo procesa PayPal, con sus propias condiciones.'}</p><p>Al tocar un botón de WhatsApp se abre esa aplicación, con sus propias condiciones.</p><h2>Salud</h2><p>Ratito ofrece ideas generales de bienestar. No es un producto médico, no diagnostica ni trata enfermedades. Consulta a tu médico antes de empezar ejercicio si tienes una condición, una operación reciente o dudas.</p>${libre() ? '' : `<h2>Suscripción</h2><p>${Nativo.es ? 'Se cobra por mes o por año, se renueva sola y se cancela desde la tienda.' : 'En la versión web es un pago único por un año, que procesa PayPal. No se renueva solo. Ratito no ve los datos de tu tarjeta.'}</p>`}${Nativo.es ? '' : '<h2>Devoluciones</h2><p>Tienes 14 días desde el pago para pedir la devolución de todo el dinero. Escribe un correo con tu número de transacción de PayPal.</p>'}<h2>Contacto</h2><p>Dudas, devoluciones o borrado de datos: <a href="mailto:${PAGO_WEB.correo}" style="overflow-wrap:anywhere">${PAGO_WEB.correo}</a></p></div>`
   };
 
   // ---------- navegación ----------
@@ -172,9 +174,10 @@ ${Object.entries(AYUDA).map(([k, [e, a]]) => `<div class="papel"><h3>${k}</h3><p
     if (!S.nombre && !['privacidad', 'ayuda', 'instalar', 'grupos'].includes(r)) r = 'bienvenida';
     else if (S.nombre && r === 'bienvenida') r = 'hoy';
     if (ACT[r] && !abierto(r)) r = 'plus';
+    if ((!conPlaza() && ['plaza', 'reglas'].includes(r)) || (libre() && ['plus', 'grupos', 'instalar'].includes(r))) r = 'hoy';
     document.body.className = ['bienvenida', 'mover', 'calma'].includes(r) ? 'sinmenu' : '';
     vista.innerHTML = V[r]();
-    $('#menu').innerHTML = TABS.map(([k, t]) => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${ICO[k]}${t}</a>`).join('');
+    $('#menu').innerHTML = TABS.filter(([k]) => k !== 'plaza' || conPlaza()).map(([k, t]) => `<a href="#${k}" ${k === r ? 'aria-current="page"' : ''}>${ICO[k]}${t}</a>`).join('');
     if (r === 'mover') { const f = crearFigura($('.figura')); f.mostrar(EJERCICIOS[deHoy(RUTINAS[S.nivel])[0]]); parar = f.parar; }
     if (r === 'plaza') posts();
     if (foco) { scrollTo(0, 0); vista.focus({ preventScroll: true }); }

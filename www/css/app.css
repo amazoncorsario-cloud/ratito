@@ -19,7 +19,7 @@ main{padding:0 0 6.5rem;min-height:100vh}
 .panel{padding:1.4rem 1.1rem;max-width:40rem;margin:auto;display:grid;gap:1.1rem}
 .sub{color:var(--suave)}
 /* menú */
-#menu{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--linea);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+#menu{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--linea);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding-bottom:env(safe-area-inset-bottom);z-index:5}
 #menu a{display:grid;justify-items:center;gap:2px;padding:.55rem .2rem;font-size:max(14px,.75rem);text-decoration:none;color:var(--suave)}
 #menu a[aria-current]{color:var(--turq);font-weight:700}#menu svg{width:28px;height:28px}
 .sinmenu #menu{display:none}.sinmenu main{padding-bottom:1rem}
@@ -78,7 +78,7 @@ input[type=checkbox]{width:30px;min-height:30px;accent-color:var(--turq);margin:
 .planes label:has(:checked){border-color:var(--turq);background:var(--campo)}.planes input{width:26px;min-height:26px;accent-color:var(--turq);margin:0}.planes b{font:700 1.3rem Gabarito,sans-serif}
 #aviso{position:fixed;inset:auto 1rem 6.5rem;margin:auto;max-width:28rem;background:var(--ink);color:var(--bg);padding:1rem;border-radius:16px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}#aviso.ver{opacity:1}
 @media(min-width:900px){
- #menu{inset:0 auto 0 0;width:150px;grid-template-columns:1fr;align-content:start;gap:.6rem;padding-top:1.5rem;border-top:0;border-inline-end:1px solid var(--linea)}
+ #menu{inset:0 auto 0 0;width:150px;grid-auto-flow:row;grid-template-columns:1fr;align-content:start;gap:.6rem;padding-top:1.5rem;border-top:0;border-inline-end:1px solid var(--linea)}
  main{padding:0 0 2rem;margin-inline-start:150px}.sinmenu main{margin:0}
  .ancho{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}.ancho .fachada{display:grid;align-content:space-between;position:sticky;top:0;height:100vh}
  #aviso{bottom:2rem}

@@ -19,6 +19,7 @@ const Nativo = (() => {
   let listo = false, ofertas = null;
   return {
     es,
+    vende: () => es && !!CLAVES_REVENUECAT[cap.getPlatform()], // sin clave, la app de la tienda es gratis y no muestra compras
     async iniciar() {
       if (!es) return null;
       P.App?.addListener('backButton', () => (location.hash && location.hash !== '#hoy' ? history.back() : P.App.minimizeApp?.()));
