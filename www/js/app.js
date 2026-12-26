@@ -9,7 +9,7 @@
   const GRATIS = 14, CLAVE = 'ratito1';
 
   // ---------- datos: solo en este dispositivo ----------
-  const vacio = () => ({ nombre: '', nivel: 'pie', letra: 0, voz: true, hora: '09:00', pais: '', inicio: fecha(), plus: false, gente: [], dias: {}, estado: 0, borr: {}, plaza: [], abz: [], oculto: [], reglas: false, lugar: '', quiere: '', opina: {}, hasta: '', tx: '' });
+  const vacio = () => ({ nombre: '', nivel: 'pie', letra: 0, voz: true, hora: '09:00', pais: '', inicio: fecha(), plus: false, gente: [], dias: {}, estado: 0, borr: {}, plaza: [], abz: [], oculto: [], reglas: false, lugar: '', quiere: '', opina: {}, hasta: '', tx: '', grupo: '' });
   let S = vacio();
   try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g) S = Object.assign(vacio(), g); } catch { }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(S)); } catch { } };
@@ -129,11 +129,12 @@ ${Nativo.es ? '' : `<a class="btn" href="#prueba">Contar cómo me fue</a>${insta
       if (cobra() && !pagado()) return `<div class="fachada">${balcon(['mover', 'comer', 'calma', 'gente'], 10)}</div><div class="panel"><h1>Un año de Ratito Plus</h1><ul class="pasos"><li>Ejercicios nuevos cada día, de pie o en silla</li><li>Comidas sencillas con ingredientes del barrio</li><li>Respiración guiada y tu cuaderno</li><li>Sin publicidad y sin vender tus datos</li></ul>
 <p style="font-size:1.25rem"><b>${esc(PAGO_WEB.precio)}</b> por todo el año. Es un solo pago y <b>no se renueva solo</b>.</p>
 <a class="btn" href="${esc(PAGO_WEB.enlace)}" data-a="irapagar">Pagar con PayPal o tarjeta</a>
-<form data-form="recibo" class="papel panel" style="margin:0"><h2>¿Ya pagaste?</h2><label>Número de transacción que te llegó por correo de PayPal<input id="tx" maxlength="24" autocapitalize="characters" required></label><button class="btn claro">Activar mi año</button></form>
+<form data-form="recibo" class="papel panel" style="margin:0"><h2>¿Ya pagaste o tienes un código?</h2><label>Número de transacción de PayPal o código de tu grupo<input id="tx" maxlength="30" autocapitalize="characters" required></label><button class="btn claro">Activar mi año</button></form>
+<div class="papel"><h3>¿Es un regalo para tu mamá o tu papá?</h3><p>Paga desde tu teléfono. Al terminar vas a ver un botón para enviarle su año por WhatsApp.</p></div><p><a href="#grupos">Precio para centros de jubilados, mutuales y grupos</a></p>
 ${PAGO_WEB.correo ? `<p class="sub">Si no te gusta, escribe a <a href="mailto:${PAGO_WEB.correo}" style="overflow-wrap:anywhere">${PAGO_WEB.correo}</a> en los primeros 14 días desde el pago y te devolvemos el dinero.</p>` : ''}<p class="sub">"Tu gente" y el refrán siguen gratis aunque no pagues. <a href="#privacidad">Privacidad y condiciones</a></p><a class="enlace" href="#hoy">Volver a hoy</a></div>`;
       return `<div class="fachada">${balcon(['mover', 'comer', 'calma', 'gente'], 10)}</div><div class="panel"><h1>${pagado() ? 'Ya tienes Ratito Plus' : 'Tu ratito de cada día, menos que un café'}</h1>
 <ul class="pasos"><li>Ejercicios nuevos cada día, de pie o en silla</li><li>Comidas sencillas con ingredientes del barrio</li><li>Respiración guiada y tu cuaderno</li><li>Sin publicidad y sin vender tus datos</li></ul>
-${pagado() ? `<p>Gracias por apoyar Ratito. ${S.hasta ? 'Tu año está activo hasta el ' + new Date(S.hasta + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) + '. No se renueva solo.' : 'Puedes cancelar cuando quieras desde la tienda de tu teléfono.'}</p>` : `<div class="planes opciones"><label><input type="radio" name="plan" value="anio" checked><span>Por año</span><b>${esc(p.anio || 'US$ 7,99')}</b></label><label><input type="radio" name="plan" value="mes"><span>Por mes</span><b>${esc(p.mes || 'US$ 0,99')}</b></label></div>
+${pagado() ? `<p>Gracias por apoyar Ratito. ${S.hasta ? 'Tu año está activo hasta el ' + new Date(S.hasta + 'T12:00').toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' }) + '. No se renueva solo.' : 'Puedes cancelar cuando quieras desde la tienda de tu teléfono.'}</p>${S.tx ? `<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Te regalé un año de Ratito: diez minutos por día para moverte, comer rico y conversar. Ábrelo desde aquí y ya queda activado: ' + DIRECCION + '?regalo=' + S.tx)}">Enviar este año como regalo</a><p class="sub">También sirve para activarlo en tu otro teléfono. Es para una sola persona.</p>` : S.hasta && !S.grupo ? '<p class="sub">¿Era un regalo? La otra persona lo activa en su teléfono con el número de transacción de PayPal.</p>' : ''}` : `<div class="planes opciones"><label><input type="radio" name="plan" value="anio" checked><span>Por año</span><b>${esc(p.anio || 'US$ 7,99')}</b></label><label><input type="radio" name="plan" value="mes"><span>Por mes</span><b>${esc(p.mes || 'US$ 0,99')}</b></label></div>
 <button class="btn" data-a="comprar">Continuar</button><button class="enlace" data-a="restaurar">Ya pagué, recuperar mi compra</button>
 <p class="sub">${Nativo.es ? 'La suscripción se renueva sola al mismo precio hasta que la canceles, desde la tienda de tu teléfono y al menos 24 horas antes de renovar.' : 'Esto es una demo: no se cobra nada. Los precios son de muestra.'} <a href="#privacidad">Privacidad y condiciones</a></p>`}
 <a class="enlace" href="#hoy">Volver a hoy</a></div>`;
@@ -143,6 +144,11 @@ ${pagado() ? `<p>Gracias por apoyar Ratito. ${S.hasta ? 'Tu año está activo ha
       const I1 = `<section class="papel"><h2>iPhone y iPad</h2><ol class="pasos"><li>Abre esta página en <b>Safari</b>.</li><li>Toca <b>Compartir</b>, el cuadrado con la flecha hacia arriba.</li><li>Baja y toca <b>Agregar a inicio</b>.</li><li>Toca <b>Agregar</b>. Queda el ícono de la flor en tu pantalla.</li></ol></section>`;
       const P1 = `<section class="papel"><h2>Computadora</h2><p>En Chrome o Edge, busca el ícono de instalar a la derecha de la barra de direcciones. En una Mac con Safari: Archivo, Agregar al Dock.</p></section>`;
       return `<div class="panel"><a class="enlace" href="#hoy">‹ Volver</a><h1>Instala Ratito</h1><p>Es gratis, no ocupa casi espacio y no pasa por ninguna tienda.</p>${(ios ? [I1, A1, P1] : and ? [A1, I1, P1] : [P1, A1, I1]).join('')}<p class="sub">Si abriste el enlace dentro de WhatsApp o Facebook, elige primero "Abrir en el navegador".</p></div>`; },
+
+    grupos: () => `<div class="panel"><a class="enlace" href="#plus">‹ Volver</a><h1>Ratito para tu grupo</h1><p>Para centros de jubilados, mutuales, municipios, residencias, parroquias y clubes. Un código activa Ratito Plus durante un año a todas las personas del grupo.</p>
+<div class="papel"><h2>Hasta 50 personas</h2><p style="font-size:1.4rem"><b>US$ 99 por año</b></p><p>Son menos de US$ 2 por persona. Pago único, sin renovación automática.</p></div>
+<ul class="pasos"><li>Un código para compartir en el grupo de WhatsApp o en la cartelera.</li><li>Instructivo de instalación para imprimir.</li><li>30 días de prueba gratis para que el grupo decida.</li></ul>
+<p>Escribe a <a href="mailto:${PAGO_WEB.correo}?subject=Ratito%20para%20mi%20grupo" style="overflow-wrap:anywhere">${PAGO_WEB.correo}</a> con el nombre del grupo, la ciudad y cuántas personas son.</p></div>`,
 
     prueba() {
       const d = Object.entries(S.dias).filter(([, x]) => x.a.length), o = S.opina;
@@ -163,7 +169,7 @@ ${Object.entries(AYUDA).map(([k, [e, a]]) => `<div class="papel"><h3>${k}</h3><p
     parar(); parar = () => { }; Nativo.callar();
     document.documentElement.dataset.letra = S.letra;
     let r = location.hash.slice(1); if (!Object.hasOwn(V, r)) r = 'hoy';
-    if (!S.nombre && !['privacidad', 'ayuda', 'instalar'].includes(r)) r = 'bienvenida';
+    if (!S.nombre && !['privacidad', 'ayuda', 'instalar', 'grupos'].includes(r)) r = 'bienvenida';
     else if (S.nombre && r === 'bienvenida') r = 'hoy';
     if (ACT[r] && !abierto(r)) r = 'plus';
     document.body.className = ['bienvenida', 'mover', 'calma'].includes(r) ? 'sinmenu' : '';
@@ -260,7 +266,13 @@ ${Object.entries(AYUDA).map(([k, [e, a]]) => `<div class="papel"><h3>${k}</h3><p
     if (k === 'entrar') { if (!v('nombre')) return; S.nombre = v('nombre'); S.nivel = v('nivel'); S.inicio = fecha(); }
     if (k === 'persona') { if (!v('pn')) return; sel = Date.now(); S.gente.push({ id: sel, n: v('pn'), tel: v('pt') }); campanita(); }
     if (k === 'nota') { if (!v('nota')) return; dia().n = v('nota'); completar('calma'); }
-    if (k === 'recibo') { const t = v('tx').toUpperCase().replace(/\s/g, ''); if (!/^[0-9A-Z]{17}$/.test(t)) return avisar('Ese número no parece correcto. Tiene 17 letras y números.'); activar(t); if (location.hash === '#plus') return ir(); location.hash = 'plus'; return; }
+    if (k === 'recibo') {
+      const t = v('tx').toUpperCase().replace(/\s/g, ''), g = t.startsWith('RATITO-') ? await buscarGrupo(t) : null;
+      if (g && g.hasta >= fecha()) { S.hasta = g.hasta; S.grupo = g.grupo; guardar(); avisar(`Listo. Entraste con ${g.grupo}.`); }
+      else if (/^[0-9A-Z]{17}$/.test(t)) activar(t);
+      else return avisar(t.startsWith('RATITO-') ? 'Ese código de grupo no está activo. Pregunta en tu centro.' : 'Ese número no parece correcto. Tiene 17 letras y números.');
+      if (location.hash === '#plus') return ir(); location.hash = 'plus'; return;
+    }
     S.borr = {}; guardar(); ir(k === 'entrar');
   });
   document.addEventListener('input', e => { if (['nombre', 'nota', 'pn', 'pt', 'ptx', 'plu', 'cambio'].includes(e.target.id)) { S.borr[e.target.id] = e.target.value; guardar(); } });
@@ -270,6 +282,8 @@ ${Object.entries(AYUDA).map(([k, [e, a]]) => `<div class="papel"><h3>${k}</h3><p
     if (id === 'letra') S.letra = +value; else if (id === 'anivel') S.nivel = value; else if (id === 'voz') S.voz = checked; else if (id === 'estado') S.estado = e.target.selectedIndex; else return;
     guardar(); if (id === 'letra' || id === 'estado') { const y = scrollY; ir(false); scrollTo(0, y); }
   });
+  const regalo = new URLSearchParams(location.search).get('regalo') || '';
+  if (cobra() && /^[0-9A-Z]{17}$/.test(regalo)) { activar(regalo); history.replaceState(null, '', location.pathname); }
   if (cobra() && new URLSearchParams(location.search).get('pago') === 'ok') { activar(new URLSearchParams(location.search).get('tx') || ''); history.replaceState(null, '', location.pathname + '#plus'); }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); instala = e; if (location.hash === '#instalar') ir(false); });
   if (!Nativo.es && self === top) try { navigator.serviceWorker?.register('sw.js').catch(() => { }); } catch { }

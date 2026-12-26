@@ -5,6 +5,14 @@ const CLAVES_REVENUECAT = { ios: '', android: '' }; // claves públicas de Reven
 // En PayPal, la dirección de regreso tiene que ser DIRECCION + '?pago=ok'
 const DIRECCION = 'https://amazoncorsario-cloud.github.io/ratito/';
 const PAGO_WEB = { enlace: 'https://www.paypal.com/ncp/payment/XK5BQMV8Q8WUE', precio: 'US$ 7,99', correo: 'sergiomazzaroni@comexarg.com.mx' };
+// Códigos de grupos (centros, mutuales): se guarda la huella, no el código. Crear uno: node herramientas/codigo-grupo.mjs
+// Formato: { h: 'huella sha-256', hasta: 'AAAA-MM-DD', grupo: 'Nombre del centro' }
+const GRUPOS = [];
+async function buscarGrupo(codigo) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(codigo));
+  const h = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  return GRUPOS.find(g => g.h === h);
+}
 const Nativo = (() => {
   const cap = window.Capacitor, es = !!cap?.isNativePlatform?.(), P = cap?.Plugins || {};
   const activo = info => !!info?.entitlements?.active?.plus;

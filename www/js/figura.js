@@ -71,6 +71,7 @@ function crearFigura(svg) {
       };
       pinta(ps[0], ej.vista); id = requestAnimationFrame(cuadro);
     },
+    enInstante(ej, seg) { const ps = ej.p.map(n => POSTURAS[n]), f = seg * 1000 / ej.ms, i = Math.floor(f) % ps.length, r = f % 1, e = r < .5 ? 2 * r * r : 1 - 2 * (1 - r) * (1 - r), a = ps[i], b = ps[(i + 1) % ps.length]; pinta(a.map((v, k) => v + (b[k] - v) * e), ej.vista); },
     parar() { cancelAnimationFrame(id); }
   };
 }
