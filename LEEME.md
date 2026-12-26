@@ -25,4 +25,4 @@ En Supabase, tabla `mensajes`: cambiar `estado` de `pendiente` a `aprobado` o `r
 
 ## Página pública y cobro
 - La raíz (`index.html`, `sw.js`, `manifest.json`, íconos) se genera con `node herramientas/armar-web.mjs`. No se edita a mano. GitHub la publica sola al subir cambios.
-- El cobro web es un enlace de PayPal, en `www/js/nativo.js` (`PAGO_WEB`). La activación se guarda en el teléfono y no se verifica contra PayPal: conviene comparar los números de transacción.
+- El cobro web usa un enlace de PayPal (`PAGO_WEB`) y, para Argentina, uno de Mercado Pago (`PAGO_AR`), los dos en `www/js/nativo.js`. El precio en pesos está fijo: si cambia, hay que crear otro link. La activación se guarda en el teléfono y no se verifica contra PayPal ni Mercado Pago: conviene comparar los números.

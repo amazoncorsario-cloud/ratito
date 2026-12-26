@@ -5,6 +5,10 @@ const CLAVES_REVENUECAT = { ios: '', android: '' }; // claves públicas de Reven
 // En PayPal, la dirección de regreso tiene que ser DIRECCION + '?pago=ok'
 const DIRECCION = 'https://amazoncorsario-cloud.github.io/ratito/';
 const PAGO_WEB = { enlace: 'https://www.paypal.com/ncp/payment/XK5BQMV8Q8WUE', precio: 'US$ 7,99', correo: 'sergiomazzaroni@comexarg.com.mx' };
+// Cobro en pesos para Argentina: link de pago de Mercado Pago. Vacío = no se muestra.
+const PAGO_AR = { enlace: 'https://mpago.la/2V6sn9e', precio: '$ 12.990' };
+// Número de transacción de PayPal (17 letras y números) o de operación de Mercado Pago (10 a 14 números)
+const RECIBO = /^([0-9A-Z]{17}|\d{10,14})$/;
 // Códigos de grupos (centros, mutuales): se guarda la huella, no el código. Crear uno: node herramientas/codigo-grupo.mjs
 // Formato: { h: 'huella sha-256', hasta: 'AAAA-MM-DD', grupo: 'Nombre del centro' }
 const GRUPOS = [];
