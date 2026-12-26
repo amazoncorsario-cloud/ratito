@@ -14,5 +14,9 @@ with sync_playwright() as p:
     if modo=='video':
         for v in qs:
             d=g.evaluate('v=>V[v].d',v); f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','19','-preset','veryfast','-pix_fmt','yuv420p',O+v+'.tmp.mp4'],stdin=subprocess.PIPE)
-            for i in range(int(d*30)): g.evaluate('([v,t])=>cuadro(v,t)',[v,i/30]); f.stdin.write(g.screenshot(type='jpeg',quality=92))
+            ant=None
+            for i in range(int(d*30)):
+                h=g.evaluate('([v,t])=>cuadro(v,t)',[v,i/30])
+                if h!=ant: ant=h; j=g.screenshot(type='jpeg',quality=92)  # si no cambió nada, repite el cuadro
+                f.stdin.write(j)
             f.stdin.close(); assert f.wait()==0; os.rename(O+v+'.tmp.mp4',O+v+'.mp4'); print(v,'ok',flush=True)
