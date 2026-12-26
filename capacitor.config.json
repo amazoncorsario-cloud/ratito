@@ -1,0 +1,7 @@
+{
+  "appId": "app.ratito.bienestar",
+  "appName": "Ratito",
+  "webDir": "www",
+  "backgroundColor": "#ffb938",
+  "plugins": { "LocalNotifications": { "iconColor": "#0b6f6b" } }
+}

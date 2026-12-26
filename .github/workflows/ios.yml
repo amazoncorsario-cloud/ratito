@@ -1,0 +1,27 @@
+# Compila en una Mac de la nube y sube a TestFlight. Vale para iPhone, iPad y Mac con chip Apple.
+# Secretos: APPLE_EQUIPO, ASC_ID, ASC_EMISOR, ASC_CLAVE (contenido del .p8, rol Admin)
+name: iPhone
+on: workflow_dispatch
+jobs:
+  compilar:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci && npx cap sync ios
+      - name: Archivar y subir
+        working-directory: ios/App
+        env:
+          EQUIPO: ${{ secrets.APPLE_EQUIPO }}
+          ID: ${{ secrets.ASC_ID }}
+          EMISOR: ${{ secrets.ASC_EMISOR }}
+          CLAVE: ${{ secrets.ASC_CLAVE }}
+        run: |
+          P="$RUNNER_TEMP/clave.p8"; printf '%s' "$CLAVE" > "$P"
+          AUTH="-allowProvisioningUpdates -authenticationKeyPath $P -authenticationKeyID $ID -authenticationKeyIssuerID $EMISOR"
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build/Ratito.xcarchive DEVELOPMENT_TEAM="$EQUIPO" CURRENT_PROJECT_VERSION=${{ github.run_number }} $AUTH archive
+          cat > opciones.plist <<P
+          <?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>upload</string><key>teamID</key><string>$EQUIPO</string></dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath build/Ratito.xcarchive -exportOptionsPlist opciones.plist -exportPath build $AUTH

@@ -1,0 +1,27 @@
+# Compila el .aab firmado para Google Play. Secretos: KEYSTORE_BASE64, CLAVE_KEYSTORE
+name: Android firmado para Google Play
+on: workflow_dispatch
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npx cap sync android
+      - run: echo "$K" | base64 -d > "$RUNNER_TEMP/ratito.keystore"
+        env: { K: "${{ secrets.KEYSTORE_BASE64 }}" }
+      - run: chmod +x gradlew && ./gradlew bundleRelease assembleDebug
+        working-directory: android
+        env:
+          KEYSTORE: ${{ runner.temp }}/ratito.keystore
+          CLAVE_KEYSTORE: ${{ secrets.CLAVE_KEYSTORE }}
+          NUMERO: ${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ratito-android
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/debug/*.apk

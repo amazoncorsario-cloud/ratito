@@ -1,0 +1,53 @@
+// Puente con el teléfono: avisos, voz y suscripción.
+// En el navegador (demo) todo funciona sin cobrar y sin avisos.
+const CLAVES_REVENUECAT = { ios: '', android: '' }; // claves públicas de RevenueCat, se completan al crear la cuenta
+// Cobro en la versión web: enlace de pago de PayPal por un año. Vacío = no se cobra.
+// En PayPal, la dirección de regreso tiene que ser DIRECCION + '?pago=ok'
+const DIRECCION = 'https://amazoncorsario-cloud.github.io/ratito/';
+const PAGO_WEB = { enlace: 'https://www.paypal.com/ncp/payment/XK5BQMV8Q8WUE', precio: 'US$ 7,99', correo: '' };
+const Nativo = (() => {
+  const cap = window.Capacitor, es = !!cap?.isNativePlatform?.(), P = cap?.Plugins || {};
+  const activo = info => !!info?.entitlements?.active?.plus;
+  let listo = false, ofertas = null;
+  return {
+    es,
+    async iniciar() {
+      if (!es) return null;
+      P.App?.addListener('backButton', () => (location.hash && location.hash !== '#hoy' ? history.back() : P.App.minimizeApp?.()));
+      const apiKey = CLAVES_REVENUECAT[cap.getPlatform()];
+      if (!apiKey) return null;
+      try {
+        await P.Purchases.configure({ apiKey }); listo = true;
+        ofertas = (await P.Purchases.getOfferings())?.current || null;
+        return activo((await P.Purchases.getCustomerInfo()).customerInfo);
+      } catch { return null; }
+    },
+    precios() { return { mes: ofertas?.monthly?.product?.priceString, anio: ofertas?.annual?.product?.priceString }; },
+    async comprar(plan) {
+      if (!es || !CLAVES_REVENUECAT[cap.getPlatform()]) return { demo: true };
+      const aPackage = plan === 'anio' ? ofertas?.annual : ofertas?.monthly;
+      if (!listo || !aPackage) return { error: 'La tienda no responde. Prueba de nuevo en unos minutos.' };
+      try { return { ok: activo((await P.Purchases.purchasePackage({ aPackage })).customerInfo) }; }
+      catch (e) { return e?.userCancelled || e?.data?.userCancelled ? { cancelado: true } : { error: 'No se pudo completar la compra. No se te cobró nada.' }; }
+    },
+    async restaurar() {
+      if (!es) return { demo: true };
+      try { return { ok: activo((await P.Purchases.restorePurchases()).customerInfo) }; } catch { return { error: 'No se pudo consultar la tienda.' }; }
+    },
+    async avisar(hora) {
+      if (!es) return false;
+      const N = P.LocalNotifications;
+      await N.cancel({ notifications: [{ id: 1 }] }).catch(() => {});
+      if (!hora) return true;
+      if ((await N.requestPermissions()).display !== 'granted') return false;
+      const [hour, minute] = hora.split(':').map(Number);
+      await N.schedule({ notifications: [{ id: 1, title: 'Tu ratito', body: 'Diez minutos para ti. Tu balcón te espera.', schedule: { on: { hour, minute }, repeats: true } }] });
+      return true;
+    },
+    hablar(texto) {
+      if (es) return P.TextToSpeech?.speak({ text: texto, lang: 'es-US', rate: 0.9 }).catch(() => {});
+      try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(texto); u.lang = 'es-MX'; u.rate = .9; const v = speechSynthesis.getVoices().find(x => x.lang.startsWith('es')); if (v) u.voice = v; speechSynthesis.speak(u); } catch { }
+    },
+    callar() { if (es) P.TextToSpeech?.stop().catch(() => {}); else try { speechSynthesis.cancel(); } catch { } }
+  };
+})();

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ratito</string>
+    <string name="title_activity_main">Ratito</string>
+    <string name="package_name">app.ratito.bienestar</string>
+    <string name="custom_url_scheme">app.ratito.bienestar</string>
+</resources>
