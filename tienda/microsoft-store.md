@@ -14,4 +14,5 @@
 **Notas para la revisión:** la app funciona sin cuenta. Los 14 días de prueba empiezan al escribir un nombre. La sala "La plaza" muestra respuestas de ejemplo, avisadas como demo en la misma pantalla.
 **Datos personales:** no se recopilan; todo queda en el dispositivo. **Edad:** cuestionario IARC: sin violencia, sexo, drogas ni apuestas. Tiene compras digitales.
 
-Falta: con la cuenta aprobada, reservar el nombre, copiar Package ID, Publisher ID y nombre visible, y generar el paquete en pwabuilder.com.
+**Estado:** producto 9NT9QPJ5XZ1L, enviado a certificación el 26/12/2026. Imágenes extra: ms-poster, ms-caja, ms-icono (herramientas/imagenes-microsoft.py).
+**Enlace cuando se apruebe:** https://apps.microsoft.com/detail/9NT9QPJ5XZ1L
