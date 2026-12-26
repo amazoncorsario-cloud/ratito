@@ -7,3 +7,4 @@ ios/App/build/
 *.jks
 *.p8
 *.p12
+ios/App/CapApp-SPM/symlinks/
