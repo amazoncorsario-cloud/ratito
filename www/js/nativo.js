@@ -7,10 +7,12 @@ const DIRECCION = 'https://amazoncorsario-cloud.github.io/ratito/';
 const PAGO_WEB = { enlace: 'https://www.paypal.com/ncp/payment/XK5BQMV8Q8WUE', precio: 'US$ 7,99', correo: 'sergiomazzaroni@comexarg.com.mx' };
 // Cobro en pesos para Argentina: link de pago de Mercado Pago. Vacío = no se muestra.
 const PAGO_AR = { enlace: 'https://mpago.la/2V6sn9e', precio: '$ 12.990' };
+// Cobro en moneda local para el resto de Latinoamérica (Hotmart: tarjeta, efectivo o transferencia según el país). Vacío = no se muestra.
+const PAGO_LATAM = { enlace: '' };
 // Se muestra primero el medio de pago del país: zona horaria del teléfono, sin pedir ubicación
 const EN_AR = (() => { try { return /^America\/(Argentina\/|Buenos_Aires|Cordoba|Mendoza|Jujuy|Catamarca|Rosario)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch { return false; } })();
-// Número de transacción de PayPal (17 letras y números) o de operación de Mercado Pago (10 a 14 números)
-const RECIBO = /^([0-9A-Z]{17}|\d{10,14})$/;
+// PayPal: 17 letras y números. Mercado Pago: 10 a 14 números. Hotmart: HP y números
+const RECIBO = /^([0-9A-Z]{17}|\d{10,14}|HP\d{8,20})$/;
 // Códigos de grupos (centros, mutuales): se guarda la huella, no el código. Crear uno: node herramientas/codigo-grupo.mjs
 // Formato: { h: 'huella sha-256', hasta: 'AAAA-MM-DD', grupo: 'Nombre del centro' }
 const GRUPOS = [];
