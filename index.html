@@ -506,7 +506,7 @@ const Plaza = (() => {
   function botonesPago() {
     const pp = c => `<a class="btn ${c}" href="${esc(PAGO_WEB.enlace)}" data-a="irapagar">Pagar ${arg() ? esc(PAGO_WEB.precio) + ' ' : ''}con PayPal o tarjeta</a>`;
     const mp = c => (PAGO_AR.enlace ? `<a class="btn ${c}" href="${esc(PAGO_AR.enlace)}" target="_blank" rel="noopener" data-a="irapagar">${arg() ? 'Pagar con Mercado Pago' : `En Argentina: ${esc(PAGO_AR.precio)} con Mercado Pago`}</a>` : '');
-    const ht = c => (PAGO_LATAM.enlace ? `<a class="btn ${c}" href="${esc(PAGO_LATAM.enlace)}" target="_blank" rel="noopener" data-a="irapagar">Pagar en tu moneda</a><p class="sub">Con tarjeta, efectivo o transferencia, según tu país.</p>` : '');
+    const ht = c => (PAGO_LATAM.enlace ? `<a class="btn ${c}" href="${esc(PAGO_LATAM.enlace)}" target="_blank" rel="noopener" data-a="irapagar">Pagar en tu moneda</a><p class="sub">Con tarjeta, efectivo o transferencia, según tu país. Pueden sumarse impuestos locales.</p>` : '');
     return arg() ? mp('') + pp('claro') : ht('') + pp(PAGO_LATAM.enlace ? 'claro' : '') + mp('claro');
   }
 
