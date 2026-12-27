@@ -1,4 +1,4 @@
-# Compila el .aab sin firmar y lo deja en la rama "compilado". La firma se hace aparte: la clave nunca pasa por GitHub.
+# Compila el .aab y el .apk sin firmar y los deja en la rama "compilado". La firma se hace aparte: la clave nunca pasa por GitHub.
 name: Android para Google Play
 on:
   push:
@@ -18,11 +18,12 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci && npx cap sync android
       - run: echo "NUMERO=$(cat android/VERSION)" >> "$GITHUB_ENV"
-      - run: chmod +x gradlew && ./gradlew bundleRelease assembleDebug
+      - run: chmod +x gradlew && ./gradlew bundleRelease assembleRelease
         working-directory: android
       - run: |
           mkdir /tmp/s && cp android/app/build/outputs/bundle/release/*.aab /tmp/s/ratito-sin-firmar.aab
-          cp android/app/build/outputs/apk/debug/*.apk /tmp/s/ratito-prueba.apk
+          cp android/app/build/outputs/apk/release/*unsigned.apk /tmp/s/ratito-sin-firmar.apk
+          cp $(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar /tmp/s/
           find android/app/build/intermediates -path '*merged_manifest*elease*' -name AndroidManifest.xml | head -1 | xargs -I{} cp {} /tmp/s/manifiesto.xml
           cd /tmp/s && git init -q -b compilado && git add . 
           git -c user.name=ratito -c user.email=ratito@users.noreply.github.com commit -qm "Version $NUMERO"
