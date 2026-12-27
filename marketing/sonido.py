@@ -1,6 +1,6 @@
-# Música y efectos propios (sintetizados) para los reels. Uso: sonido.py nombre duración semilla [refranes]
+# Música y efectos propios (sintetizados) para los reels. Uso: sonido.py nombre duración semilla [refranes | tic=0,1;ok=2.9]
 import sys,numpy as np,wave
-sr=44100;n,d,sem=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]);ref=len(sys.argv)>4
+sr=44100;n,d,sem=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]);ref=sys.argv[4:]==['refranes'];ev=sys.argv[4] if len(sys.argv)>4 and not ref else ''
 y=np.zeros(int(sr*(d+3)));hz=lambda m:440*2**((m-69)/12)
 def nota(t,m,v,dur=1.3,brillo=.35):
     x=np.arange(int(sr*dur))/sr;f=hz(m)
@@ -20,5 +20,11 @@ if ref:
         b=2.2+5.4*r
         for k in range(3): nota(b+.8+k,84,.16,.25,.8)
         for j,m in enumerate((72,76,79,84)): nota(b+3.8+j*.07,m+tono,.2,1.4)
+for g in ev.split(';') if ev else []:
+    q,ts=g.split('=')
+    for b in map(float,ts.split(',')):
+        if q=='tic': nota(b,84,.16,.25,.8)
+        else:
+            for j,m in enumerate((72,76,79,84)): nota(b+j*.07,m+tono,.2,1.4)
 y=y[:int(sr*d)];fd=int(sr*.8);y[-fd:]*=np.linspace(1,0,fd);y=np.tanh(y*1.5);y*=.6/np.abs(y).max()
 w=wave.open(n,'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((y*32767).astype('<i2').tobytes());w.close()
