@@ -8,3 +8,6 @@ ios/App/build/
 *.p8
 *.p12
 ios/App/CapApp-SPM/symlinks/
+
+# Archivos que se venden: no van a la página pública
+tienda/hotmart/
