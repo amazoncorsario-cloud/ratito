@@ -21,6 +21,7 @@
   const libre = () => Nativo.es && !Nativo.vende(); // primera versión de la tienda: todo gratis
   const conPlaza = () => !Nativo.es || Plaza.real; // en la tienda no se muestran respuestas de ejemplo
   const enWeb = !Nativo.es && location.hostname.endsWith('github.io');
+  const BOTON_INSTALAR = `<a class="btn claro" href="#instalar">Instalar en ${/Android|iPhone|iPad/.test(navigator.userAgent) ? 'mi teléfono' : 'mi computadora'}</a>`;
   const instalada = () => Nativo.es || matchMedia('(display-mode:standalone)').matches || navigator.standalone === true;
   const abierto = k => libre() || pagado() || (S.prueba && !cobra()) || restan() > 0 || k === 'gente';
 
@@ -58,7 +59,7 @@
     bienvenida: () => `<div class="ancho"><div class="fachada"><div class="saludo"><h1>Diez minutos por día, para ti</h1><p>Muévete, come rico, respira y habla con alguien. Con cada cosa, florece tu balcón.</p></div>${balcon(['mover', 'comer', 'calma', 'gente'], new Date().getHours())}</div>
 <form class="panel" data-form="entrar"><label>¿Cómo te llamas?<input id="nombre" autocomplete="given-name" maxlength="30" value="${val('nombre')}" required></label>
 <label>¿Cómo prefieres hacer ejercicio?<select id="nivel"><option value="pie">De pie, con apoyo</option><option value="silla">En una silla</option></select></label>
-<button class="btn">Empezar</button>${instalada() ? '' : '<a class="btn claro" href="#instalar">Instalar en mi teléfono</a>'}<p class="sub">${libre() ? 'Gratis' : GRATIS + ' días completos gratis'}. Sin tarjeta y sin crear cuenta. ${cobra() ? `Después, ${precioWeb()} por año si quieres seguir con todo.` : ''}</p>
+<button class="btn">Empezar</button>${instalada() ? '' : BOTON_INSTALAR}<p class="sub">${libre() ? 'Gratis' : GRATIS + ' días completos gratis'}. Sin tarjeta y sin crear cuenta. ${cobra() ? `Después, ${precioWeb()} por año si quieres seguir con todo.` : ''}</p>
 ${Nativo.es || enWeb ? '' : '<button type="button" class="btn claro" data-a="ejemplo">Ver la demo con datos de ejemplo</button>'}
 <p class="sub">Ratito acompaña hábitos cotidianos. No diagnostica ni reemplaza a tu médico.</p></form></div>`,
 
@@ -133,7 +134,7 @@ ${Plaza.real ? '' : '<p class="sub">Demo: estas respuestas son de ejemplo y lo q
 <label>Ejercicios<select id="anivel"><option value="pie" ${S.nivel === 'pie' ? 'selected' : ''}>De pie, con apoyo</option><option value="silla" ${S.nivel === 'silla' ? 'selected' : ''}>En una silla</option></select></label>
 <label class="fila" style="display:flex">Voz y sonidos<input id="voz" type="checkbox" ${S.voz ? 'checked' : ''}></label>
 ${Nativo.es ? `<label>Aviso diario<input id="hora" type="time" value="${esc(S.hora)}"></label><button class="btn claro" data-a="recordar">Activar el aviso</button>` : '<p class="sub">El aviso diario funciona en la app instalada.</p>'}
-${Nativo.es ? '' : `<a class="btn" href="#prueba">Contar cómo me fue</a>${instalada() ? '' : '<a class="btn claro" href="#instalar">Instalar en mi teléfono</a>'}<a class="btn claro" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Te recomiendo Ratito: diez minutos por día para moverse, comer rico y conversar. Es gratis para probar. ' + DIRECCION)}">Recomendar Ratito a alguien</a>`}<a class="btn claro" href="#ayuda">Teléfonos de ayuda</a>${libre() ? '<a class="btn claro" href="#prueba">Contar cómo me fue</a>' : '<a class="btn claro" href="#plus">Ratito Plus</a>'}<a class="btn claro" href="#privacidad">Privacidad${libre() ? '' : ', devoluciones'} y contacto</a><button class="enlace" data-a="borrar">Borrar todos mis datos</button></div>`,
+${Nativo.es ? '' : `<a class="btn" href="#prueba">Contar cómo me fue</a>${instalada() ? '' : BOTON_INSTALAR}<a class="btn claro" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Te recomiendo Ratito: diez minutos por día para moverse, comer rico y conversar. Es gratis para probar. ' + DIRECCION)}">Recomendar Ratito a alguien</a>`}<a class="btn claro" href="#ayuda">Teléfonos de ayuda</a>${libre() ? '<a class="btn claro" href="#prueba">Contar cómo me fue</a>' : '<a class="btn claro" href="#plus">Ratito Plus</a>'}<a class="btn claro" href="#privacidad">Privacidad${libre() ? '' : ', devoluciones'} y contacto</a><button class="enlace" data-a="borrar">Borrar todos mis datos</button></div>`,
 
     plus() {
       const p = Nativo.precios();
@@ -153,8 +154,8 @@ ${pagado() ? `<p>Gracias por apoyar Ratito. ${S.hasta ? 'Tu año está activo ha
     instalar: () => { const ios = /iPhone|iPad/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1), and = /Android/.test(navigator.userAgent);
       const A1 = `<section class="papel"><h2>Android</h2>${instala ? '<br><button class="btn" data-a="instalar">Instalar ahora</button>' : ''}<ol class="pasos"><li>Abre esta página en <b>Chrome</b>.</li><li>Toca los <b>tres puntos</b>, arriba a la derecha.</li><li>Toca <b>Agregar a pantalla principal</b> o <b>Instalar app</b>.</li><li>Busca el ícono de la flor entre tus aplicaciones.</li></ol></section>`;
       const I1 = `<section class="papel"><h2>iPhone y iPad</h2><ol class="pasos"><li>Abre esta página en <b>Safari</b>.</li><li>Toca <b>Compartir</b>, el cuadrado con la flecha hacia arriba.</li><li>Baja y toca <b>Agregar a inicio</b>.</li><li>Toca <b>Agregar</b>. Queda el ícono de la flor en tu pantalla.</li></ol></section>`;
-      const P1 = `<section class="papel"><h2>Computadora</h2><p>En Chrome o Edge, busca el ícono de instalar a la derecha de la barra de direcciones. En una Mac con Safari: Archivo, Agregar al Dock.</p></section>`;
-      return `<div class="panel"><a class="enlace" href="#hoy">‹ Volver</a><h1>Instala Ratito</h1><p>Es gratis, no ocupa casi espacio y no pasa por ninguna tienda.</p>${(ios ? [I1, A1, P1] : and ? [A1, I1, P1] : [P1, A1, I1]).join('')}<p class="sub">Si abriste el enlace dentro de WhatsApp o Facebook, elige primero "Abrir en el navegador".</p></div>`; },
+      const P1 = `<section class="papel"><h2>Computadora con Windows</h2><p>Está gratis en Microsoft Store.</p><br><a class="btn" target="_blank" rel="noopener" href="https://apps.microsoft.com/detail/9NT9QPJ5XZ1L">Instalar desde Microsoft Store</a></section><section class="papel"><h2>Otras computadoras</h2><p>En Chrome o Edge, busca el ícono de instalar a la derecha de la barra de direcciones. En una Mac con Safari: Archivo, Agregar al Dock.</p></section>`;
+      return `<div class="panel"><a class="enlace" href="#hoy">‹ Volver</a><h1>Instala Ratito</h1><p>Instalarla es gratis y casi no ocupa espacio.</p>${(ios ? [I1, A1, P1] : and ? [A1, I1, P1] : [P1, A1, I1]).join('')}<p class="sub">Si abriste el enlace dentro de WhatsApp o Facebook, elige primero "Abrir en el navegador".</p></div>`; },
 
     grupos: () => `<div class="panel"><a class="enlace" href="#plus">‹ Volver</a><h1>Ratito para tu grupo</h1><p>Para centros de jubilados, mutuales, municipios, residencias, parroquias y clubes. Un código activa Ratito Plus durante un año a todas las personas del grupo.</p>
 <div class="papel"><h2>Hasta 50 personas</h2><p style="font-size:1.4rem"><b>US$ 99 por año</b></p><p>Son menos de US$ 2 por persona. Pago único, sin renovación automática.</p></div>
